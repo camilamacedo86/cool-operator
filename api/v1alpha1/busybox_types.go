@@ -35,6 +35,29 @@ type BusyboxSpec struct {
 	// +kubebuilder:validation:Minimum=0
 	// +optional
 	Size *int32 `json:"size,omitempty"`
+
+	// restartPolicy defines the restart policy for busybox pods
+	// +kubebuilder:default="Always"
+	// +kubebuilder:validation:Enum=Always;OnFailure;Never
+	// +optional
+	RestartPolicy *string `json:"restartPolicy,omitempty"`
+
+	// cpuLimit defines the CPU resource limit for busybox containers
+	// +optional
+	CPULimit *string `json:"cpuLimit,omitempty"`
+
+	// memoryLimit defines the memory resource limit for busybox containers
+	// +optional
+	MemoryLimit *string `json:"memoryLimit,omitempty"`
+
+	// environment defines custom environment variables for busybox containers
+	// +optional
+	Environment map[string]string `json:"environment,omitempty"`
+
+	// debugMode enables debug logging and verbose output
+	// +kubebuilder:default=false
+	// +optional
+	DebugMode *bool `json:"debugMode,omitempty"`
 }
 
 // BusyboxStatus defines the observed state of Busybox

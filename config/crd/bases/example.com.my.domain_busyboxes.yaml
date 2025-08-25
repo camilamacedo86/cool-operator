@@ -39,6 +39,32 @@ spec:
           spec:
             description: spec defines the desired state of Busybox
             properties:
+              cpuLimit:
+                description: cpuLimit defines the CPU resource limit for busybox containers
+                type: string
+              debugMode:
+                default: false
+                description: debugMode enables debug logging and verbose output
+                type: boolean
+              environment:
+                additionalProperties:
+                  type: string
+                description: environment defines custom environment variables for
+                  busybox containers
+                type: object
+              memoryLimit:
+                description: memoryLimit defines the memory resource limit for busybox
+                  containers
+                type: string
+              restartPolicy:
+                default: Always
+                description: restartPolicy defines the restart policy for busybox
+                  pods
+                enum:
+                - Always
+                - OnFailure
+                - Never
+                type: string
               size:
                 default: 1
                 description: size defines the number of Busybox instances

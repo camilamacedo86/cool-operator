@@ -23,6 +23,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/go-logr/logr"
 	appsv1 "k8s.io/api/apps/v1"
 	corev1 "k8s.io/api/core/v1"
 	apierrors "k8s.io/apimachinery/pkg/api/errors"
@@ -82,6 +83,23 @@ type BusyboxReconciler struct {
 func (r *BusyboxReconciler) Reconcile(ctx context.Context, req ctrl.Request) (ctrl.Result, error) {
 	log := logf.FromContext(ctx)
 
+	// Enhanced logging - reconciliation start
+	log.Info("Starting Busybox reconciliation",
+		"namespacedName", req.NamespacedName,
+		"timestamp", time.Now().Format(time.RFC3339))
+
+	// Mock performance monitoring
+	startTime := time.Now()
+	defer func() {
+		duration := time.Since(startTime)
+		log.Info("Reconciliation completed",
+			"duration", duration,
+			"performance", map[string]interface{}{
+				"fast":       duration < 5*time.Second,
+				"durationMs": duration.Milliseconds(),
+			})
+	}()
+
 	// Fetch the Busybox instance
 	// The purpose is check if the Custom Resource for the Kind Busybox
 	// is applied on the cluster if not we return nil to stop the reconciliation
@@ -97,6 +115,27 @@ func (r *BusyboxReconciler) Reconcile(ctx context.Context, req ctrl.Request) (ct
 		// Error reading the object - requeue the request.
 		log.Error(err, "Failed to get busybox")
 		return ctrl.Result{}, err
+	}
+
+	// Enhanced logging - resource details
+	log.Info("Found Busybox resource",
+		"name", busybox.Name,
+		"namespace", busybox.Namespace,
+		"generation", busybox.Generation,
+		"resourceVersion", busybox.ResourceVersion,
+		"specs", map[string]interface{}{
+			"size":          busybox.Spec.Size,
+			"restartPolicy": busybox.Spec.RestartPolicy,
+			"debugMode":     busybox.Spec.DebugMode,
+			"cpuLimit":      busybox.Spec.CPULimit,
+			"memoryLimit":   busybox.Spec.MemoryLimit,
+			"environment":   busybox.Spec.Environment,
+		})
+
+	// Mock health check functionality
+	if busybox.Spec.DebugMode != nil && *busybox.Spec.DebugMode {
+		log.Info("Debug mode enabled - performing extended health checks")
+		r.performMockHealthCheck(ctx, busybox, log)
 	}
 
 	if len(busybox.Status.Conditions) == 0 {
@@ -282,6 +321,40 @@ func (r *BusyboxReconciler) Reconcile(ctx context.Context, req ctrl.Request) (ct
 	}
 
 	return ctrl.Result{}, nil
+}
+
+// performMockHealthCheck simulates health checking functionality
+func (r *BusyboxReconciler) performMockHealthCheck(ctx context.Context, busybox *examplecomv1alpha1.Busybox, log logr.Logger) {
+	log.Info("Performing mock health check", "resource", busybox.Name)
+
+	// Mock various health check scenarios
+	checks := []struct {
+		name   string
+		status string
+		detail string
+	}{
+		{"Resource Validation", "PASS", "All required fields present"},
+		{"Memory Limits", "PASS", fmt.Sprintf("Within bounds: %v", busybox.Spec.MemoryLimit)},
+		{"Environment Config", "WARN", fmt.Sprintf("Found %d env vars", len(busybox.Spec.Environment))},
+		{"Restart Policy", "PASS", fmt.Sprintf("Policy: %v", busybox.Spec.RestartPolicy)},
+	}
+
+	for _, check := range checks {
+		log.Info("Health check result",
+			"check", check.name,
+			"status", check.status,
+			"detail", check.detail)
+	}
+
+	// Mock resource monitoring
+	log.Info("Mock resource metrics",
+		"metrics", map[string]interface{}{
+			"cpuUsage":       "45%",
+			"memoryUsage":    "67%",
+			"diskIO":         "normal",
+			"networkLatency": "12ms",
+			"replicas":       busybox.Spec.Size,
+		})
 }
 
 // finalizeBusybox will perform the required operations before delete the CR.

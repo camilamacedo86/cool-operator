@@ -39,10 +39,55 @@ spec:
           spec:
             description: spec defines the desired state of Wordpress
             properties:
-              foo:
-                description: foo is an example field of Wordpress. Edit wordpress_types.go
-                  to remove/update
+              adminEmail:
+                description: adminEmail defines the WordPress admin email
                 type: string
+              cpuLimit:
+                description: cpuLimit defines CPU limit for WordPress containers
+                type: string
+              databaseHost:
+                description: databaseHost defines the MySQL/MariaDB database host
+                type: string
+              databaseName:
+                default: wordpress
+                description: databaseName defines the database name for WordPress
+                type: string
+              databasePassword:
+                description: databasePassword defines the database password (should
+                  use secrets in real scenarios)
+                type: string
+              databaseUser:
+                description: databaseUser defines the database username
+                type: string
+              enableSSL:
+                default: false
+                description: enableSSL enables SSL/HTTPS for WordPress
+                type: boolean
+              image:
+                default: wordpress:latest
+                description: image defines the WordPress container image to use
+                type: string
+              memoryLimit:
+                description: memoryLimit defines memory limit for WordPress containers
+                type: string
+              port:
+                default: 80
+                description: port defines the port for the WordPress service
+                format: int32
+                type: integer
+              replicas:
+                default: 1
+                description: replicas defines the number of WordPress instances
+                format: int32
+                minimum: 0
+                type: integer
+              siteURL:
+                description: siteURL defines the WordPress site URL
+                type: string
+            required:
+            - databaseHost
+            - databasePassword
+            - databaseUser
             type: object
           status:
             description: status defines the observed state of Wordpress

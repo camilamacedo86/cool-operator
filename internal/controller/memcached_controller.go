@@ -23,6 +23,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/go-logr/logr"
 	appsv1 "k8s.io/api/apps/v1"
 	corev1 "k8s.io/api/core/v1"
 	apierrors "k8s.io/apimachinery/pkg/api/errors"
@@ -82,6 +83,23 @@ type MemcachedReconciler struct {
 func (r *MemcachedReconciler) Reconcile(ctx context.Context, req ctrl.Request) (ctrl.Result, error) {
 	log := logf.FromContext(ctx)
 
+	// Enhanced logging - reconciliation start
+	log.Info("Starting Memcached reconciliation",
+		"namespacedName", req.NamespacedName,
+		"timestamp", time.Now().Format(time.RFC3339))
+
+	// Mock performance monitoring
+	startTime := time.Now()
+	defer func() {
+		duration := time.Since(startTime)
+		log.Info("Memcached reconciliation completed",
+			"duration", duration,
+			"performance", map[string]interface{}{
+				"fast":       duration < 5*time.Second,
+				"durationMs": duration.Milliseconds(),
+			})
+	}()
+
 	// Fetch the Memcached instance
 	// The purpose is check if the Custom Resource for the Kind Memcached
 	// is applied on the cluster if not we return nil to stop the reconciliation
@@ -97,6 +115,27 @@ func (r *MemcachedReconciler) Reconcile(ctx context.Context, req ctrl.Request) (
 		// Error reading the object - requeue the request.
 		log.Error(err, "Failed to get memcached")
 		return ctrl.Result{}, err
+	}
+
+	// Enhanced logging - resource details
+	log.Info("Found Memcached resource",
+		"name", memcached.Name,
+		"namespace", memcached.Namespace,
+		"generation", memcached.Generation,
+		"specs", map[string]interface{}{
+			"size":           memcached.Spec.Size,
+			"containerPort":  memcached.Spec.ContainerPort,
+			"memoryLimitMB":  memcached.Spec.MemoryLimitMB,
+			"debugMode":      memcached.Spec.DebugMode,
+			"maxConnections": memcached.Spec.MaxConnections,
+			"cachePolicy":    memcached.Spec.CachePolicy,
+			"enableMetrics":  memcached.Spec.EnableMetrics,
+		})
+
+	// Mock advanced configuration validation
+	if err := r.validateMemcachedConfiguration(ctx, memcached, log); err != nil {
+		log.Error(err, "Configuration validation failed")
+		return ctrl.Result{RequeueAfter: 30 * time.Second}, nil
 	}
 
 	if len(memcached.Status.Conditions) == 0 {
@@ -282,6 +321,66 @@ func (r *MemcachedReconciler) Reconcile(ctx context.Context, req ctrl.Request) (
 	}
 
 	return ctrl.Result{}, nil
+}
+
+// validateMemcachedConfiguration performs mock validation of memcached configuration
+func (r *MemcachedReconciler) validateMemcachedConfiguration(ctx context.Context, memcached *examplecomv1alpha1.Memcached, log logr.Logger) error {
+	log.Info("Validating Memcached configuration", "resource", memcached.Name)
+
+	// Mock configuration validation scenarios
+	validations := []struct {
+		check   string
+		valid   bool
+		message string
+	}{
+		{
+			check:   "Memory Limit",
+			valid:   memcached.Spec.MemoryLimitMB == nil || *memcached.Spec.MemoryLimitMB <= 4096,
+			message: fmt.Sprintf("Memory limit: %v MB", memcached.Spec.MemoryLimitMB),
+		},
+		{
+			check:   "Container Port",
+			valid:   memcached.Spec.ContainerPort > 0 && memcached.Spec.ContainerPort < 65536,
+			message: fmt.Sprintf("Port %d is valid", memcached.Spec.ContainerPort),
+		},
+		{
+			check:   "Max Connections",
+			valid:   memcached.Spec.MaxConnections == nil || *memcached.Spec.MaxConnections > 0,
+			message: fmt.Sprintf("Max connections: %v", memcached.Spec.MaxConnections),
+		},
+	}
+
+	for _, validation := range validations {
+		status := "PASS"
+		if !validation.valid {
+			status = "FAIL"
+		}
+
+		log.Info("Configuration validation result",
+			"check", validation.check,
+			"status", status,
+			"message", validation.message)
+
+		if !validation.valid {
+			return fmt.Errorf("validation failed for %s: %s", validation.check, validation.message)
+		}
+	}
+
+	// Mock metrics and monitoring configuration
+	if memcached.Spec.EnableMetrics != nil && *memcached.Spec.EnableMetrics {
+		log.Info("Metrics collection enabled",
+			"metricsEndpoint", "/metrics",
+			"prometheusCompatible", true)
+	}
+
+	// Mock cache policy validation
+	if memcached.Spec.CachePolicy != nil {
+		log.Info("Cache policy configured",
+			"policy", *memcached.Spec.CachePolicy,
+			"recommendation", "LRU recommended for most workloads")
+	}
+
+	return nil
 }
 
 // finalizeMemcached will perform the required operations before delete the CR.

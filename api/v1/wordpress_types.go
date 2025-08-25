@@ -30,9 +30,59 @@ type WordpressSpec struct {
 	// The following markers will use OpenAPI v3 schema to validate the value
 	// More info: https://book.kubebuilder.io/reference/markers/crd-validation.html
 
-	// foo is an example field of Wordpress. Edit wordpress_types.go to remove/update
+	// replicas defines the number of WordPress instances
+	// +kubebuilder:default=1
+	// +kubebuilder:validation:Minimum=0
 	// +optional
-	Foo *string `json:"foo,omitempty"`
+	Replicas *int32 `json:"replicas,omitempty"`
+
+	// image defines the WordPress container image to use
+	// +kubebuilder:default="wordpress:latest"
+	// +optional
+	Image *string `json:"image,omitempty"`
+
+	// databaseHost defines the MySQL/MariaDB database host
+	// +required
+	DatabaseHost string `json:"databaseHost"`
+
+	// databaseName defines the database name for WordPress
+	// +kubebuilder:default="wordpress"
+	// +optional
+	DatabaseName *string `json:"databaseName,omitempty"`
+
+	// databaseUser defines the database username
+	// +required
+	DatabaseUser string `json:"databaseUser"`
+
+	// databasePassword defines the database password (should use secrets in real scenarios)
+	// +required
+	DatabasePassword string `json:"databasePassword"`
+
+	// port defines the port for the WordPress service
+	// +kubebuilder:default=80
+	// +optional
+	Port *int32 `json:"port,omitempty"`
+
+	// enableSSL enables SSL/HTTPS for WordPress
+	// +kubebuilder:default=false
+	// +optional
+	EnableSSL *bool `json:"enableSSL,omitempty"`
+
+	// siteURL defines the WordPress site URL
+	// +optional
+	SiteURL *string `json:"siteURL,omitempty"`
+
+	// adminEmail defines the WordPress admin email
+	// +optional
+	AdminEmail *string `json:"adminEmail,omitempty"`
+
+	// memoryLimit defines memory limit for WordPress containers
+	// +optional
+	MemoryLimit *string `json:"memoryLimit,omitempty"`
+
+	// cpuLimit defines CPU limit for WordPress containers
+	// +optional
+	CPULimit *string `json:"cpuLimit,omitempty"`
 }
 
 // WordpressStatus defines the observed state of Wordpress.

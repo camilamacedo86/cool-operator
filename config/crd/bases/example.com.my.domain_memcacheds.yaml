@@ -39,10 +39,42 @@ spec:
           spec:
             description: spec defines the desired state of Memcached
             properties:
+              cachePolicy:
+                default: lru
+                description: cachePolicy defines the cache eviction policy
+                enum:
+                - lru
+                - random
+                - fifo
+                type: string
               containerPort:
                 description: containerPort defines the port that will be used to init
                   the container with the image
                 format: int32
+                type: integer
+              debugMode:
+                default: false
+                description: debugMode enables debug logging and verbose output for
+                  memcached
+                type: boolean
+              enableMetrics:
+                default: false
+                description: enableMetrics enables metrics collection endpoint
+                type: boolean
+              maxConnections:
+                default: 1024
+                description: maxConnections defines the maximum number of concurrent
+                  connections
+                format: int32
+                minimum: 1
+                type: integer
+              memoryLimitMB:
+                default: 64
+                description: memoryLimitMB defines the memory limit for memcached
+                  in MB
+                format: int32
+                maximum: 4096
+                minimum: 1
                 type: integer
               size:
                 default: 1

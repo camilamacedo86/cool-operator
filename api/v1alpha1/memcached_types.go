@@ -39,6 +39,35 @@ type MemcachedSpec struct {
 	// containerPort defines the port that will be used to init the container with the image
 	// +required
 	ContainerPort int32 `json:"containerPort"`
+
+	// memoryLimitMB defines the memory limit for memcached in MB
+	// +kubebuilder:default=64
+	// +kubebuilder:validation:Minimum=1
+	// +kubebuilder:validation:Maximum=4096
+	// +optional
+	MemoryLimitMB *int32 `json:"memoryLimitMB,omitempty"`
+
+	// debugMode enables debug logging and verbose output for memcached
+	// +kubebuilder:default=false
+	// +optional
+	DebugMode *bool `json:"debugMode,omitempty"`
+
+	// maxConnections defines the maximum number of concurrent connections
+	// +kubebuilder:default=1024
+	// +kubebuilder:validation:Minimum=1
+	// +optional
+	MaxConnections *int32 `json:"maxConnections,omitempty"`
+
+	// cachePolicy defines the cache eviction policy
+	// +kubebuilder:default="lru"
+	// +kubebuilder:validation:Enum=lru;random;fifo
+	// +optional
+	CachePolicy *string `json:"cachePolicy,omitempty"`
+
+	// enableMetrics enables metrics collection endpoint
+	// +kubebuilder:default=false
+	// +optional
+	EnableMetrics *bool `json:"enableMetrics,omitempty"`
 }
 
 // MemcachedStatus defines the observed state of Memcached
