@@ -52,6 +52,14 @@ spec:
                   the container with the image
                 format: int32
                 type: integer
+<<<<<<< HEAD
+              size:
+                default: 1
+                description: size defines the number of Memcached instances
+                format: int32
+                minimum: 0
+                type: integer
+=======
               debugMode:
                 default: false
                 description: debugMode enables debug logging and verbose output for
@@ -82,6 +90,7 @@ spec:
                 format: int32
                 minimum: 0
                 type: integer
+>>>>>>> tmp-original-26-08-25-11-11
             required:
             - containerPort
             type: object

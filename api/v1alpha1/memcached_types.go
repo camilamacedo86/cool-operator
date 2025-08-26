@@ -39,6 +39,8 @@ type MemcachedSpec struct {
 	// containerPort defines the port that will be used to init the container with the image
 	// +required
 	ContainerPort int32 `json:"containerPort"`
+<<<<<<< HEAD
+=======
 
 	// memoryLimitMB defines the memory limit for memcached in MB
 	// +kubebuilder:default=64
@@ -68,6 +70,7 @@ type MemcachedSpec struct {
 	// +kubebuilder:default=false
 	// +optional
 	EnableMetrics *bool `json:"enableMetrics,omitempty"`
+>>>>>>> tmp-original-26-08-25-11-11
 }
 
 // MemcachedStatus defines the observed state of Memcached

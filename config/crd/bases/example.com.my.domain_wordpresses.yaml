@@ -39,8 +39,14 @@ spec:
           spec:
             description: spec defines the desired state of Wordpress
             properties:
+<<<<<<< HEAD
+              foo:
+                description: foo is an example field of Wordpress. Edit wordpress_types.go
+                  to remove/update
+=======
               adminEmail:
                 description: adminEmail defines the WordPress admin email
+>>>>>>> tmp-original-26-08-25-11-11
                 type: string
               cpuLimit:
                 description: cpuLimit defines CPU limit for WordPress containers
@@ -91,6 +97,8 @@ spec:
             type: object
           status:
             description: status defines the observed state of Wordpress
+<<<<<<< HEAD
+=======
             properties:
               conditions:
                 description: |-
@@ -161,6 +169,7 @@ spec:
                 x-kubernetes-list-map-keys:
                 - type
                 x-kubernetes-list-type: map
+>>>>>>> tmp-original-26-08-25-11-11
             type: object
         required:
         - spec
@@ -201,6 +210,8 @@ spec:
             type: object
           status:
             description: status defines the observed state of Wordpress
+<<<<<<< HEAD
+=======
             properties:
               conditions:
                 description: |-
@@ -271,6 +282,7 @@ spec:
                 x-kubernetes-list-map-keys:
                 - type
                 x-kubernetes-list-type: map
+>>>>>>> tmp-original-26-08-25-11-11
             type: object
         required:
         - spec
