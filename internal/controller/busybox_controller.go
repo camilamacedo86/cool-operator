@@ -117,6 +117,8 @@ func (r *BusyboxReconciler) Reconcile(ctx context.Context, req ctrl.Request) (ct
 		return ctrl.Result{}, err
 	}
 
+<<<<<<< HEAD
+=======
 	// Enhanced logging - resource details
 	log.Info("Found Busybox resource",
 		"name", busybox.Name,
@@ -138,6 +140,7 @@ func (r *BusyboxReconciler) Reconcile(ctx context.Context, req ctrl.Request) (ct
 		r.performMockHealthCheck(ctx, busybox, log)
 	}
 
+>>>>>>> tmp-original-02-09-25-01-48
 	if len(busybox.Status.Conditions) == 0 {
 		meta.SetStatusCondition(&busybox.Status.Conditions, metav1.Condition{Type: typeAvailableBusybox, Status: metav1.ConditionUnknown, Reason: "Reconciling", Message: "Starting reconciliation"})
 		if err = r.Status().Update(ctx, busybox); err != nil {

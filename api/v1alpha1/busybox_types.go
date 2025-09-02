@@ -35,6 +35,8 @@ type BusyboxSpec struct {
 	// +kubebuilder:validation:Minimum=0
 	// +optional
 	Size *int32 `json:"size,omitempty"`
+<<<<<<< HEAD
+=======
 
 	// restartPolicy defines the restart policy for busybox pods
 	// +kubebuilder:default="Always"
@@ -58,6 +60,7 @@ type BusyboxSpec struct {
 	// +kubebuilder:default=false
 	// +optional
 	DebugMode *bool `json:"debugMode,omitempty"`
+>>>>>>> tmp-original-02-09-25-01-48
 }
 
 // BusyboxStatus defines the observed state of Busybox

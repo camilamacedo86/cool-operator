@@ -39,8 +39,14 @@ spec:
           spec:
             description: spec defines the desired state of Wordpress
             properties:
+<<<<<<< HEAD
+              foo:
+                description: foo is an example field of Wordpress. Edit wordpress_types.go
+                  to remove/update
+=======
               adminEmail:
                 description: adminEmail defines the WordPress admin email
+>>>>>>> tmp-original-02-09-25-01-48
                 type: string
               cpuLimit:
                 description: cpuLimit defines CPU limit for WordPress containers
