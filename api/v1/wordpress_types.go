@@ -30,6 +30,11 @@ type WordpressSpec struct {
 	// The following markers will use OpenAPI v3 schema to validate the value
 	// More info: https://book.kubebuilder.io/reference/markers/crd-validation.html
 
+<<<<<<< HEAD
+	// foo is an example field of Wordpress. Edit wordpress_types.go to remove/update
+	// +optional
+	Foo *string `json:"foo,omitempty"`
+=======
 	// replicas defines the number of WordPress instances
 	// +kubebuilder:default=1
 	// +kubebuilder:validation:Minimum=0
@@ -83,6 +88,7 @@ type WordpressSpec struct {
 	// cpuLimit defines CPU limit for WordPress containers
 	// +optional
 	CPULimit *string `json:"cpuLimit,omitempty"`
+>>>>>>> tmp-original-23-09-25-01-42
 }
 
 // WordpressStatus defines the observed state of Wordpress.
