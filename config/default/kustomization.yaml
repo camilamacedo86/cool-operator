@@ -86,7 +86,7 @@ replacements:
 #         delimiter: '.'
 #         index: 0
 #         create: true
-#
+
 # - source:
 #     kind: Service
 #     version: v1
@@ -116,7 +116,11 @@ replacements:
 #         delimiter: '.'
 #         index: 1
 #         create: true
+<<<<<<< HEAD
+
+=======
 #
+>>>>>>> tmp-original-18-11-25-01-52
  - source: # Uncomment the following block if you have any webhook
      kind: Service
      version: v1
@@ -153,7 +157,11 @@ replacements:
          delimiter: '.'
          index: 1
          create: true
+<<<<<<< HEAD
+
+=======
 #
+>>>>>>> tmp-original-18-11-25-01-52
  - source: # Uncomment the following block if you have a ValidatingWebhook (--programmatic-validation)
      kind: Certificate
      group: cert-manager.io
@@ -184,7 +192,11 @@ replacements:
          delimiter: '/'
          index: 1
          create: true
+<<<<<<< HEAD
+
+=======
 #
+>>>>>>> tmp-original-18-11-25-01-52
 # - source: # Uncomment the following block if you have a DefaultingWebhook (--defaulting )
 #     kind: Certificate
 #     group: cert-manager.io
@@ -215,7 +227,11 @@ replacements:
 #         delimiter: '/'
 #         index: 1
 #         create: true
+<<<<<<< HEAD
+
+=======
 #
+>>>>>>> tmp-original-18-11-25-01-52
  - source: # Uncomment the following block if you have a ConversionWebhook (--conversion)
      kind: Certificate
      group: cert-manager.io

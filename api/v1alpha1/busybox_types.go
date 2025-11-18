@@ -35,6 +35,8 @@ type BusyboxSpec struct {
 	// +kubebuilder:validation:Minimum=0
 	// +optional
 	Size *int32 `json:"size,omitempty"`
+<<<<<<< HEAD
+=======
 
 	// restartPolicy defines the restart policy for busybox pods
 	// +kubebuilder:default="Always"
@@ -58,6 +60,7 @@ type BusyboxSpec struct {
 	// +kubebuilder:default=false
 	// +optional
 	DebugMode *bool `json:"debugMode,omitempty"`
+>>>>>>> tmp-original-18-11-25-01-52
 }
 
 // BusyboxStatus defines the observed state of Busybox
@@ -89,7 +92,11 @@ type Busybox struct {
 
 	// metadata is a standard object metadata
 	// +optional
+<<<<<<< HEAD
+	metav1.ObjectMeta `json:"metadata,omitzero"`
+=======
 	metav1.ObjectMeta `json:"metadata,omitempty,omitzero"`
+>>>>>>> tmp-original-18-11-25-01-52
 
 	// spec defines the desired state of Busybox
 	// +required
@@ -97,7 +104,11 @@ type Busybox struct {
 
 	// status defines the observed state of Busybox
 	// +optional
+<<<<<<< HEAD
+	Status BusyboxStatus `json:"status,omitzero"`
+=======
 	Status BusyboxStatus `json:"status,omitempty,omitzero"`
+>>>>>>> tmp-original-18-11-25-01-52
 }
 
 // +kubebuilder:object:root=true
@@ -105,7 +116,7 @@ type Busybox struct {
 // BusyboxList contains a list of Busybox
 type BusyboxList struct {
 	metav1.TypeMeta `json:",inline"`
-	metav1.ListMeta `json:"metadata,omitempty"`
+	metav1.ListMeta `json:"metadata,omitzero"`
 	Items           []Busybox `json:"items"`
 }
 

@@ -30,6 +30,11 @@ type WordpressSpec struct {
 	// The following markers will use OpenAPI v3 schema to validate the value
 	// More info: https://book.kubebuilder.io/reference/markers/crd-validation.html
 
+<<<<<<< HEAD
+	// foo is an example field of Wordpress. Edit wordpress_types.go to remove/update
+	// +optional
+	Foo *string `json:"foo,omitempty"`
+=======
 	// replicas defines the number of WordPress instances
 	// +kubebuilder:default=1
 	// +kubebuilder:validation:Minimum=0
@@ -83,6 +88,7 @@ type WordpressSpec struct {
 	// cpuLimit defines CPU limit for WordPress containers
 	// +optional
 	CPULimit *string `json:"cpuLimit,omitempty"`
+>>>>>>> tmp-original-18-11-25-01-52
 }
 
 // WordpressStatus defines the observed state of Wordpress.
@@ -118,7 +124,11 @@ type Wordpress struct {
 
 	// metadata is a standard object metadata
 	// +optional
+<<<<<<< HEAD
+	metav1.ObjectMeta `json:"metadata,omitzero"`
+=======
 	metav1.ObjectMeta `json:"metadata,omitempty,omitzero"`
+>>>>>>> tmp-original-18-11-25-01-52
 
 	// spec defines the desired state of Wordpress
 	// +required
@@ -126,7 +136,11 @@ type Wordpress struct {
 
 	// status defines the observed state of Wordpress
 	// +optional
+<<<<<<< HEAD
+	Status WordpressStatus `json:"status,omitzero"`
+=======
 	Status WordpressStatus `json:"status,omitempty,omitzero"`
+>>>>>>> tmp-original-18-11-25-01-52
 }
 
 // +kubebuilder:object:root=true
@@ -134,7 +148,7 @@ type Wordpress struct {
 // WordpressList contains a list of Wordpress
 type WordpressList struct {
 	metav1.TypeMeta `json:",inline"`
-	metav1.ListMeta `json:"metadata,omitempty"`
+	metav1.ListMeta `json:"metadata,omitzero"`
 	Items           []Wordpress `json:"items"`
 }
 

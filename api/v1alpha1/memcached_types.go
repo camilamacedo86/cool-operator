@@ -39,6 +39,8 @@ type MemcachedSpec struct {
 	// containerPort defines the port that will be used to init the container with the image
 	// +required
 	ContainerPort int32 `json:"containerPort"`
+<<<<<<< HEAD
+=======
 
 	// memoryLimitMB defines the memory limit for memcached in MB
 	// +kubebuilder:default=64
@@ -68,6 +70,7 @@ type MemcachedSpec struct {
 	// +kubebuilder:default=false
 	// +optional
 	EnableMetrics *bool `json:"enableMetrics,omitempty"`
+>>>>>>> tmp-original-18-11-25-01-52
 }
 
 // MemcachedStatus defines the observed state of Memcached
@@ -99,7 +102,11 @@ type Memcached struct {
 
 	// metadata is a standard object metadata
 	// +optional
+<<<<<<< HEAD
+	metav1.ObjectMeta `json:"metadata,omitzero"`
+=======
 	metav1.ObjectMeta `json:"metadata,omitempty,omitzero"`
+>>>>>>> tmp-original-18-11-25-01-52
 
 	// spec defines the desired state of Memcached
 	// +required
@@ -107,7 +114,11 @@ type Memcached struct {
 
 	// status defines the observed state of Memcached
 	// +optional
+<<<<<<< HEAD
+	Status MemcachedStatus `json:"status,omitzero"`
+=======
 	Status MemcachedStatus `json:"status,omitempty,omitzero"`
+>>>>>>> tmp-original-18-11-25-01-52
 }
 
 // +kubebuilder:object:root=true
@@ -115,7 +126,7 @@ type Memcached struct {
 // MemcachedList contains a list of Memcached
 type MemcachedList struct {
 	metav1.TypeMeta `json:",inline"`
-	metav1.ListMeta `json:"metadata,omitempty"`
+	metav1.ListMeta `json:"metadata,omitzero"`
 	Items           []Memcached `json:"items"`
 }
 
